@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#172a46">
+<title>X TJKT 1 Industri — Website Kelas</title>
+
+<style>
+:root{
+  --navy:#172a46;
+  --blue:#294b73;
+  --cream:#f7f0e8;
+  --white:#ffffff;
+  --soft:#e9e1d8;
+  --text:#1b2a3a;
+  --shadow:0 12px 35px rgba(23,42,70,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  line-height:1.6;
+}
+nav{
+  position:sticky;top:0;z-index:20;
+  background:rgba(23,42,70,.96);
+  backdrop-filter:blur(10px);
+  padding:14px 6%;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.logo-text{color:#fff;font-weight:800;letter-spacing:.5px}
+nav a{color:#fff;text-decoration:none;margin-left:18px;font-size:.9rem;opacity:.9}
+nav a:hover{opacity:1}
+.hero{
+  min-height:88vh;
+  display:grid;place-items:center;
+  padding:60px 6%;
+  background:
+    radial-gradient(circle at 20% 20%,rgba(255,255,255,.9),transparent 30%),
+    linear-gradient(135deg,#f8f2eb,#e8dfd5);
+}
+.hero-inner{
+  max-width:1100px;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;gap:50px;
+  align-items:center;
+}
+.hero-img{
+  width:min(470px,100%);
+  margin:auto;
+  border-radius:50%;
+  filter:drop-shadow(0 18px 28px rgba(23,42,70,.18));
+}
+.badge{
+  display:inline-block;padding:7px 13px;border-radius:999px;
+  background:#fff;color:var(--blue);font-weight:700;font-size:.82rem;
+  box-shadow:0 6px 18px rgba(0,0,0,.07);
+}
+h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.02;margin:16px 0;color:var(--navy)}
+.hero p{font-size:1.05rem;max-width:560px;color:#506174}
+.btn{
+  display:inline-block;margin-top:24px;padding:13px 20px;
+  border-radius:14px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700;
+  box-shadow:var(--shadow);
+}
+section{padding:75px 6%}
+.container{max-width:1100px;margin:auto}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:2rem;color:var(--navy)}
+.section-title p{color:#667789}
+.cards{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px
+}
+.card{
+  background:#fff;border:1px solid rgba(23,42,70,.08);
+  padding:25px;border-radius:22px;box-shadow:var(--shadow);
+}
+.card .icon{font-size:2rem;margin-bottom:10px}
+.card h3{color:var(--navy);margin-bottom:7px}
+.info{
+  display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center
+}
+.info-box{
+  background:#fff;padding:28px;border-radius:24px;box-shadow:var(--shadow)
+}
+.info-box ul{list-style:none;margin-top:12px}
+.info-box li{padding:9px 0;border-bottom:1px solid #eee}
+.highlight{color:var(--blue);font-weight:800}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+th,td{padding:14px;text-align:left;border-bottom:1px solid #eee}
+th{background:var(--navy);color:#fff}
+footer{background:var(--navy);color:#fff;text-align:center;padding:35px 6%}
+.menu{display:none;background:none;border:0;color:#fff;font-size:1.5rem}
+@media(max-width:800px){
+  nav .links{display:none}
+  .menu{display:block}
+  .hero-inner,.info{grid-template-columns:1fr}
+  .hero{text-align:center}
+  .hero p{margin:auto}
+  .cards{grid-template-columns:1fr}
+  section{padding:55px 5%}
+}
+
+.schedule-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 16px;margin-bottom:8px}
+.day-btn{border:0;background:#e4ddd5;color:#30445c;padding:11px 16px;border-radius:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.day-btn.active{background:var(--navy);color:#fff}
+.schedule-day{display:none;background:#fff;border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.schedule-day.active{display:block}
+.schedule-day h3{color:var(--navy);margin-bottom:12px}
+.lesson{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  padding:15px 10px;
+  border-bottom:1px solid #eee;
+}
+.lesson:last-child{border-bottom:0}
+.lesson b{color:var(--navy);font-size:1rem}
+.hours{
+  flex:none;
+  background:#edf1f5;
+  color:var(--navy);
+  padding:7px 12px;
+  border-radius:10px;
+  font-weight:800;
+  font-size:.85rem;
+}
+.schedule-note{margin-top:15px;background:#fff;border-left:5px solid var(--navy);padding:14px 16px;border-radius:12px;color:#596878}
+
+
+
+
+
+.creator{margin-top:8px;font-size:.85rem;opacity:.75}.creator strong{opacity:1}
+</style>
+</head>
+
+<body>
+<nav>
+  <div class="logo-text">X TJKT 1 INDUSTRI</div>
+  <button class="menu" onclick="toggleMenu()">☰</button>
+  <div class="links" id="links">
+    <a href="#home">Home</a>
+    <a href="#kelas">Kelas</a>
+    <a href="#jadwal">Jadwal</a>
+    <a href="#pengumuman">Info</a>
+  </div>
+</nav>
+
+<header class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <span class="badge">TERHUBUNG • TERAMPIL • SIAP INDUSTRI</span>
+      <h1>X TJKT 1<br>Industri</h1>
+      <p>Website kelas untuk berbagi informasi, jadwal, kegiatan, dan dokumentasi siswa X TJKT 1 Industri.</p>
+      <a class="btn" href="#kelas">Jelajahi Kelas →</a>
+    </div>
+    <img class="hero-img" src="logo-kelas.png" alt="Logo X TJKT 1 Industri">
+  </div>
+</header>
+
+<section id="kelas">
+  <div class="container">
+    <div class="section-title">
+      <h2>Tentang Kelas</h2>
+      <p>Kenalan dengan X TJKT 1 Industri</p>
+    </div>
+    <div class="info">
+      <div class="info-box">
+        <h3>💻 X TJKT 1 Industri</h3>
+        <p style="margin-top:10px">Kelas dengan fokus pada teknologi jaringan, komputer, telekomunikasi, dan keterampilan yang relevan dengan dunia industri.</p>
+      </div>
+      <div class="info-box">
+        <ul>
+          <li>🏫 <span class="highlight">Jurusan:</span> TJKT</li>
+          <li>🎓 <span class="highlight">Kelas:</span> X TJKT 1</li>
+          <li>⚙️ <span class="highlight">Program:</span> Industri</li>
+          <li>🌐 <span class="highlight">Fokus:</span> Teknologi & Jaringan</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-title">
+      <h2>Keunggulan Kelas</h2>
+      <p>Belajar, berkarya, dan berkembang bersama.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="icon">🌐</div><h3>Networking</h3><p>Mengenal jaringan komputer dan teknologi komunikasi.</p></div>
+      <div class="card"><div class="icon">💻</div><h3>Technology</h3><p>Mengembangkan kemampuan teknologi dan komputer.</p></div>
+      <div class="card"><div class="icon">🛠️</div><h3>Industry Ready</h3><p>Mempersiapkan keterampilan untuk kebutuhan dunia industri.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="jadwal">
+  <div class="container">
+    <div class="section-title">
+      <h2>📚 Jadwal Pelajaran</h2>
+      <p>Jumlah jam ditampilkan di samping setiap mata pelajaran.</p>
+    </div>
+
+    <div class="schedule-tabs">
+      <button class="day-btn active" onclick="showDay('senin', this)">Senin</button>
+      <button class="day-btn" onclick="showDay('selasa', this)">Selasa</button>
+      <button class="day-btn" onclick="showDay('rabu', this)">Rabu</button>
+      <button class="day-btn" onclick="showDay('kamis', this)">Kamis</button>
+      <button class="day-btn" onclick="showDay('jumat', this)">Jumat</button>
+    </div>
+
+    <div class="schedule-day active" id="senin">
+      <h3>Senin</h3>
+      <div class="lesson"><b>Produktif TJKT</b><span class="hours">5 jam</span></div>
+      <div class="lesson"><b>PJOK</b><span class="hours">2 jam</span></div>
+      <div class="lesson"><b>PABP</b><span class="hours">3 jam</span></div>
+    </div>
+
+    <div class="schedule-day" id="selasa">
+      <h3>Selasa</h3>
+      <div class="lesson"><b>PP</b><span class="hours">4 jam</span></div>
+      <div class="lesson"><b>BP / BK</b><span class="hours">2 jam</span></div>
+      <div class="lesson"><b>Seni Budaya</b><span class="hours">2 jam</span></div>
+      <div class="lesson"><b>Sejarah</b><span class="hours">2 jam</span></div>
+    </div>
+
+    <div class="schedule-day" id="rabu">
+      <h3>Rabu</h3>
+      <div class="lesson"><b>Produktif TJKT</b><span class="hours">5 jam</span></div>
+      <div class="lesson"><b>IPAS</b><span class="hours">3 jam</span></div>
+      <div class="lesson"><b>Bahasa Indonesia</b><span class="hours">2 jam</span></div>
+    </div>
+
+    <div class="schedule-day" id="kamis">
+      <h3>Kamis</h3>
+      <div class="lesson"><b>Bahasa Inggris</b><span class="hours">4 jam</span></div>
+      <div class="lesson"><b>Matematika</b><span class="hours">2 jam</span></div>
+      <div class="lesson"><b>PJOK</b><span class="hours">3 jam</span></div>
+    </div>
+
+    <div class="schedule-day" id="jumat">
+      <h3>Jumat</h3>
+      <div class="lesson"><b>IPAS</b><span class="hours">3 jam</span></div>
+      <div class="lesson"><b>Bahasa Sunda</b><span class="hours">2 jam</span></div>
+      <div class="lesson"><b>Matematika</b><span class="hours">2 jam</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pengumuman">
+  <div class="container">
+    <div class="section-title">
+      <h2>Pengumuman</h2>
+      <p>Informasi terbaru kelas.</p>
+    </div>
+    <div class="card">
+      <h3>📢 Selamat datang di website kelas!</h3>
+      <p>Website X TJKT 1 Industri siap digunakan untuk informasi dan dokumentasi kelas.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>X TJKT 1 INDUSTRI</strong>
+  <p>Terhubung • Terampil • Siap Industri</p><p class="creator">Create by <strong>Fadhil Al Akbar</strong></p>
+</footer>
+
+<script>
+function toggleMenu(){
+  const links=document.getElementById("links");
+  if(links.style.display==="block"){
+    links.style.display="none";
+  }else{
+    links.style.display="block";
+    links.style.position="absolute";
+    links.style.right="5%";
+    links.style.top="60px";
+    links.style.background="#172a46";
+    links.style.padding="15px 20px";
+    links.style.borderRadius="15px";
+    links.querySelectorAll("a").forEach(a=>{
+      a.style.display="block";
+      a.style.margin="10px 0";
+    });
+  }
+}
+
+function showDay(day, button){
+  document.querySelectorAll('.schedule-day').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.day-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(day).classList.add('active');
+  button.classList.add('active');
+}
+
+</script>
+</body>
+</html>
